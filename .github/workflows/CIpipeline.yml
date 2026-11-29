@@ -44,8 +44,15 @@ jobs:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
 
-      - name: Build DoelGewicht Docker image
-        run: docker build -f Dockerfile -t timverbakel/myweightpal-doelgewicht:latest .
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
 
-      - name: Push DoelGewicht Docker image
-        run: docker push timverbakel/myweightpal-doelgewicht:latest
+      - name: Build and push DoelGewicht Docker image (amd64 + arm64)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile
+          platforms: linux/amd64,linux/arm64
+          provenance: false
+          push: true
+          tags: timverbakel/myweightpal-doelgewicht:latest
