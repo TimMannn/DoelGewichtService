@@ -1,15 +1,12 @@
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
-WORKDIR /src
+WORKDIR /app
 
-COPY DoelGewicht.Api/DoelGewicht.Api.csproj DoelGewicht.Api/
+COPY . .
 RUN dotnet restore DoelGewicht.Api/DoelGewicht.Api.csproj
-
-COPY DoelGewicht.Api/ DoelGewicht.Api/
-RUN dotnet publish DoelGewicht.Api/DoelGewicht.Api.csproj -c Release -o /app/out --no-restore
+RUN dotnet publish DoelGewicht.Api/DoelGewicht.Api.csproj -c Release -o out
 
 FROM mcr.microsoft.com/dotnet/aspnet:8.0
 WORKDIR /app
 COPY --from=build /app/out .
 
-EXPOSE 8080
 ENTRYPOINT ["dotnet", "DoelGewicht.Api.dll"]
