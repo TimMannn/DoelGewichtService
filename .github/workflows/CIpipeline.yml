@@ -29,18 +29,7 @@ jobs:
       - name: Run tests and collect coverage
         run: |
           dotnet test --no-build /p:CollectCoverage=true /p:CoverletOutput=./coverage/coverage.opencover.xml /p:CoverletOutputFormat=opencover
-
-      - name: Run SonarCloud Scan
-        uses: SonarSource/sonarqube-scan-action@v5
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        with:
-          args: >
-            -Dsonar.projectKey=TimMannn_DoelGewichtService
-            -Dsonar.organization=timmannn
-            -Dsonar.host.url=https://sonarcloud.io
-            -Dsonar.cs.opencover.reportsPaths=DoelGewicht.Tests/coverage/coverage.opencover.xml
-
+            
   docker:
     name: Docker Build & Push
     runs-on: ubuntu-latest
